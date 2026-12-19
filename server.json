@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.shopalcy/alcy",
+  "title": "Alcy",
+  "description": "Find clothes by brand, size or price, compare US offers and build outfits with Alcy. Ages 18+.",
+  "version": "1.5.0",
+  "websiteUrl": "https://shopalcy.com/",
+  "icons": [
+    {
+      "src": "https://shopalcy.com/alcy/icons/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "180x180"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.shopalcy.com/mcp"
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/agentic-concierge/alcy-mcp",
+    "source": "github"
+  }
+}
