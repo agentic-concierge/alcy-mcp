@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.shopalcy/alcy",
   "title": "Alcy",
-  "description": "Find clothes and compare US offers as a guest. Connect Alcy to save items and designers. Ages 18+.",
-  "version": "1.6.0",
+  "description": "Browse US fashion, compare offers and preview outfits on a mannequin with Alcy. Ages 18+.",
+  "version": "1.7.0",
   "websiteUrl": "https://shopalcy.com/",
   "icons": [
     {
