@@ -31,15 +31,15 @@ Connect and refresh the tool list. Version 1.7.0 offers 19 tools when account ac
 
 ## Try it
 
-- “Find three pairs of Madewell jeans under $150 and compare the recorded sizes.”
-- “Show me navy jackets in medium. Which two would work with olive trousers?”
-- “Build a trail outfit under $500, then show me a less expensive jacket.”
-- “Keep these boots, pick the best outfit from my shortlist and show it on a mannequin.”
-- With account access, “Save the second jacket to my wishlist.” After confirming on Alcy, ask “Is that exact jacket in my wishlist?”
+- **Signed out or signed in** — “Find three pairs of Madewell jeans under $150 and compare the recorded sizes.”
+- **Signed out or signed in** — “Show me navy jackets in medium. Which two would work with olive trousers?”
+- **Signed out or signed in** — “Show me a trail outfit under $500 in a gallery, then swap the jacket for a cheaper one.”
+- **Signed in with image permission and outside writes enabled** — “Keep these boots, pick the best outfit from my shortlist and show it on a mannequin.”
+- **Signed in with collection write permission** — “Save the second jacket to my wishlist.” After confirming on Alcy, ask “Is that exact jacket in my wishlist?”
 
 Interactive views depend on your client. Text clients can use the returned product links. Prices, stock and sizes reflect the last catalog check. Confirm the current offer with the retailer before buying.
 
-## Guest tools
+## Signed out or signed in (8 tools)
 
 | Tool | What it does |
 | --- | --- |
@@ -58,23 +58,23 @@ For example, call `search_products` with these arguments to find up to two Buck 
 {"brands":["Buck Mason"],"size":"M","limit":2}
 ```
 
-## Account tools
+## Signed in only (11 tools)
 
 Sign in through a supported MCP client when prompted. Signing in on the Alcy website alone does not connect your client. If you decline, you can keep browsing.
 
-| Tool | What it does |
-| --- | --- |
-| `recommend_outfits` | Get outfits built around a specific `productId`. |
-| `pick_outfits` | Rank combinations from rows of candidates with optional locked pieces. |
-| `get_saved_outfits` | Review saved looks and their prices when saved. |
-| `generate_outfit_image` | Request a generated mannequin picture using selected catalog pieces. |
-| `get_outfit_image` | Read the state and retrieve the JPEG by `lookKey` without starting a job. |
-| `list_your_stores` | List your stores and identify the selected one. |
-| `get_your_store` | Show saved designers and recommendations separately for one store. |
-| `get_wishlist` | Read saved items and their recorded prices at the time of saving. |
-| `create_your_store` | Create and select an empty store with the requested `name`. |
-| `add_to_store` | Add designer `names` to a store. Omitting `storeId` targets the selected store or can create a first store. |
-| `add_to_wishlist` | Save one exact offer using its `productId`. |
+| Tool | What it does | Required access |
+| --- | --- | --- |
+| `recommend_outfits` | Get outfits built around a specific `productId`. | Read |
+| `pick_outfits` | Rank combinations from rows of candidates with optional locked pieces. | Read |
+| `get_saved_outfits` | Review saved looks and their prices when saved. | Read |
+| `generate_outfit_image` | Request a generated mannequin picture using selected catalog pieces. | Read + image generation + outside writes enabled |
+| `get_outfit_image` | Read the state and retrieve the JPEG by `lookKey` without starting a job. | Read |
+| `list_your_stores` | List your stores and identify the selected one. | Read |
+| `get_your_store` | Show saved designers and recommendations separately for one store. | Read |
+| `get_wishlist` | Read saved items and their recorded prices at the time of saving. | Read |
+| `create_your_store` | Create and select an empty store with the requested `name`. | Read + collection write |
+| `add_to_store` | Add designer `names` to a store. Omitting `storeId` targets the selected store or can create a first store. | Read + collection write |
+| `add_to_wishlist` | Save one exact offer using its `productId`. | Read + collection write |
 
 Likes and Picks stay in the shopping experience. Only request an account change when the shopper asks for it. By default, Alcy asks the shopper to review the change on Alcy. Shoppers can opt in to direct changes for eligible requests. New sourcing always requires review.
 
