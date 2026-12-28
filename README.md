@@ -1,6 +1,6 @@
 # Alcy shopping MCP
 
-[Alcy](https://shopalcy.com/) helps shoppers aged 18 and older find clothes across US retailers. Browse as a guest, compare recorded offers and build outfits. Connect your Alcy account to see your stores, save favorites, get outfit recommendations or request a mannequin preview.
+[Alcy](https://shopalcy.com/) helps shoppers aged 18 and older find clothes across US retailers. Browse, compare recorded offers, get outfit suggestions and preview a look on a mannequin without signing in. Connect Alcy to rank a shortlist, revisit saved looks or use your stores and wishlist.
 
 ## Connect
 
@@ -34,12 +34,12 @@ Connect and refresh the tool list. Version 1.7.0 offers 19 tools when account ac
 - **Signed out or signed in** — “Find three pairs of Madewell jeans under $150 and compare the recorded sizes.”
 - **Signed out or signed in** — “Show me navy jackets in medium. Which two would work with olive trousers?”
 - **Signed out or signed in** — “Show me a trail outfit under $500 in a gallery, then swap the jacket for a cheaper one.”
-- **Signed in with image permission and outside writes enabled** — “Keep these boots, pick the best outfit from my shortlist and show it on a mannequin.”
+- **Signed out or signed in** — “Build an outfit around these boots and show it on a mannequin.”
 - **Signed in with collection write permission** — “Save the second jacket to my wishlist.” After confirming on Alcy, ask “Is that exact jacket in my wishlist?”
 
 Interactive views depend on your client. Text clients can use the returned product links. Prices, stock and sizes reflect the last catalog check. Confirm the current offer with the retailer before buying.
 
-## Signed out or signed in (8 tools)
+## Signed out or signed in (11 tools)
 
 | Tool | What it does |
 | --- | --- |
@@ -50,6 +50,9 @@ Interactive views depend on your client. Text clients can use the returned produ
 | `recommend_brands` | Find designers like your favorites. |
 | `display_products` | Group selected offers into comparisons or outfits. |
 | `swipe_products` | Browse a collection or a fixed selection in a swipe deck. |
+| `recommend_outfits` | Get outfits built around a specific `productId`. |
+| `generate_outfit_image` | Request a generated mannequin picture using selected catalog pieces. |
+| `get_outfit_image` | Read the state and retrieve the JPEG by `lookKey` without starting a job. |
 | `feature_request_and_feedback` | Send feedback to Alcy’s private inbox only at the shopper’s explicit request. |
 
 For example, call `search_products` with these arguments to find up to two Buck Mason pieces in medium.
@@ -58,17 +61,14 @@ For example, call `search_products` with these arguments to find up to two Buck 
 {"brands":["Buck Mason"],"size":"M","limit":2}
 ```
 
-## Signed in only (11 tools)
+## Signed in only (8 tools)
 
 Sign in through a supported MCP client when prompted. Signing in on the Alcy website alone does not connect your client. If you decline, you can keep browsing.
 
 | Tool | What it does | Required access |
 | --- | --- | --- |
-| `recommend_outfits` | Get outfits built around a specific `productId`. | Read |
 | `pick_outfits` | Rank combinations from rows of candidates with optional locked pieces. | Read |
 | `get_saved_outfits` | Review saved looks and their prices when saved. | Read |
-| `generate_outfit_image` | Request a generated mannequin picture using selected catalog pieces. | Read + image generation + outside writes enabled |
-| `get_outfit_image` | Read the state and retrieve the JPEG by `lookKey` without starting a job. | Read |
 | `list_your_stores` | List your stores and identify the selected one. | Read |
 | `get_your_store` | Show saved designers and recommendations separately for one store. | Read |
 | `get_wishlist` | Read saved items and their recorded prices at the time of saving. | Read |
@@ -80,9 +80,9 @@ Likes and Picks stay in the shopping experience. Only request an account change 
 
 ## Preview an outfit
 
-Choose exact offer IDs from search, a product detail or a recommendation. For a shortlist, pass `pick_outfits` a `rows` array with `slot`, `productIds` and an optional `lockedProductId` from that row. Use top, bottom, shoes or layer. Preserve the shopper’s choices.
+Choose exact offer IDs from search, a product detail or a recommendation. To rank a shortlist while signed in, pass `pick_outfits` a `rows` array with `slot`, `productIds` and an optional `lockedProductId` from that row. Use top, bottom, shoes or layer. Preserve the shopper’s choices.
 
-Only request generation when the shopper asks for a picture. The member must have generation permission and enable **Let your connected apps make changes** on [Connect Alcy](https://shopalcy.com/connect). Alcy sends the selected catalog photos and a mannequin reference to an external image provider. It accepts no personal photos, image URLs or prompts.
+Only request generation when the shopper asks for a picture. Guests can generate a preview without signing in. Anyone with the lookup key can retrieve the catalog preview. For a connected request, the member must have generation permission and enable **Let your connected apps make changes** on [Connect Alcy](https://shopalcy.com/connect). Alcy sends the selected catalog photos and a mannequin reference to an external image provider. It accepts no personal photos, image URLs or prompts.
 
 ```js
 const args = {
@@ -103,7 +103,7 @@ Check `isError` before reading `structuredContent.state`. A `ready` result inclu
 
 ## For client developers
 
-The registry URL alone supports guest browsing. For account access, [contact Alcy](https://shopalcy.com/contact) to register a dedicated public WorkOS Connect client with your exact redirect URI. Use the authorization code flow with PKCE and `https://mcp.shopalcy.com/mcp` as the OAuth resource. Reads need `alcy:read`. Store and wishlist changes additionally need `alcy:collections:write`. Mannequin generation requires `alcy:read` and `alcy:outfits:generate`.
+The registry URL alone supports guest browsing. For account access, [contact Alcy](https://shopalcy.com/contact) to register a dedicated public WorkOS Connect client with your exact redirect URI. Use the authorization code flow with PKCE and `https://mcp.shopalcy.com/mcp` as the OAuth resource. Account reads need `alcy:read`. Store and wishlist changes additionally need `alcy:collections:write`. Mannequin generation through a connected account requires `alcy:read` and `alcy:outfits:generate`. Never retry a denied account request as a guest.
 
 [WorkOS dynamic registration](https://workos.com/docs/authkit/connect/token-claims#default-scopes-for-dynamically-registered-clients) grants custom permissions only through shared environment defaults. Alcy does not grant these account permissions by default to clients using dynamic client registration (DCR) or Client ID Metadata Documents (CIMD).
 
